@@ -1,6 +1,9 @@
 # Environment variables
 .env
 
+# Data directory (contains chat ID and other persistent data)
+data/
+
 # Go build outputs
 *.exe
 *.exe~

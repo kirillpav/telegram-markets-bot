@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  tg-stocks-bot:
+    build: .
+    container_name: tg-stocks-bot
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - POLYGON_API_KEY=${POLYGON_API_KEY}
+      - WEBHOOK_URL=${WEBHOOK_URL}
+      - PORT=8080
+      - TZ=America/New_York  # Change to your timezone
+    volumes:
+      - ./data:/data
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
